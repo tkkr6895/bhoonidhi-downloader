@@ -54,6 +54,8 @@ bhd query create 2025-12-01 2025-12-30 --sat Sentinel-2A:MSI --lat 25.58 --lon 9
 
 `--sat` is repeatable and accepts `SAT[:SEN[:PROD]]` — combine several missions in one search, or narrow to a single product within a sensor. See the [Examples](examples.md) page for both. Add `--no-save` to run a search without writing a query file or generating a slug — handy for one-off or scripted use.
 
+Sentinel-2 and Landsat searches go to **Bhoonidhi's NRSC archive**, not Copernicus Data Space or USGS EarthExplorer. Coverage is regional (India and some neighbours). Sentinel-2 is stored as Level-1C *and* Level-2A — pass `:Level-1C` when you want TOA. See [What Bhoonidhi hosts](data-on-bhoonidhi.md).
+
 ## Quickstart from Python
 
 The same three steps, from a script — one client, no subprocess:
@@ -85,6 +87,10 @@ See the [Python SDK guide](sdk.md) for the full walkthrough and the [API Referen
 
     The user-facing SDK guide — install, authenticate, search, download, and use the cart from Python.
 
+- :material-satellite-variant: **[What Bhoonidhi hosts](data-on-bhoonidhi.md)**
+
+    NRSC copies of Sentinel/Landsat vs Copernicus and USGS, product types (L1C / L2A / L1), login, and coverage.
+
 - :material-code-tags: **[Examples](examples.md)**
 
     Worked walkthroughs of the CLI, including calling it from Python.
@@ -105,6 +111,8 @@ Every scene is searchable and shows up in results. Scenes marked `OpenData_Direc
 
 The satellite/sensor list itself isn't hardcoded anywhere in this tool — `bhd archive list` fetches it live from the portal every time, so it's always current. Run it to see exactly what's searchable today rather than relying on a list here that would just go stale.
 
+Sentinel-1/2 and Landsat-8/9 rows in that list are **NRSC regional copies** (India and some neighbours; not Hassi Messaoud / Korpezhe / the Permian), not Copernicus Data Space or USGS EarthExplorer. See [What Bhoonidhi hosts](data-on-bhoonidhi.md).
+
 A couple of Bhoonidhi-specific quirks worth knowing about going in:
 
 - **No resumable downloads.** The portal doesn't honor HTTP Range requests, so an interrupted download restarts from byte 0 rather than picking up where it left off. `query download` reports this explicitly (`↺ restarted from scratch`) when it happens.
@@ -115,6 +123,7 @@ A couple of Bhoonidhi-specific quirks worth knowing about going in:
 - Search is bounding-box or point + radius (up to 100km) — no shapefile-based search yet.
 - `query download` fetches only `OpenData_DirectDownload` scenes; priced, on-order, and archived scenes aren't fetched directly. Every access type — including direct-download scenes — can also be staged with `bhd cart add`.
 - Cart support stages scenes only. Placing the order — and any payment for priced data — is finished in the Browse & Order portal; there's no order-placement step in the CLI.
+- Sentinel-2 / Landsat coverage is regional. Raster downloads 401 without `bhd auth login`.
 
 ## License
 

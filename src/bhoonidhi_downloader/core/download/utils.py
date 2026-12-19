@@ -19,6 +19,7 @@ _SENSOR_REMAP = {
     ("RS2", "AWIF"): "W",
     ("SEN2A", "MSI"): "MSI",
     ("SEN2B", "MSI"): "MSI",
+    ("SEN2C", "MSI"): "MSI",
     ("SEN1A", "SAR"): "SAR",
     ("SEN1B", "SAR"): "SAR",
     ("L8", "OLI"): "O",

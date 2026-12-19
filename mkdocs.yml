@@ -8,6 +8,7 @@ edit_uri: edit/main/docs/
 nav:
   - Home: index.md
   - Supported missions: supported-missions.md
+  - What Bhoonidhi hosts: data-on-bhoonidhi.md
   - Examples: examples.md
   - Python SDK:
       - Overview: sdk.md

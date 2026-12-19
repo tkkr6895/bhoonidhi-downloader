@@ -40,3 +40,17 @@ def test_sat_value_with_product():
 
 def test_sat_value_without_product_stops_at_sensor():
     assert sat_value("ResourceSat-2A", "AWIFS", "") == "ResourceSat-2A:AWIFS"
+
+
+def test_sentinel2_l1c_product_token_from_dispname():
+    # Live GETAVCONFIG 19 Dec 2026: Sentinel-2A_MSI_Level-1C / Level-2A.
+    # The portal's products field says "Level-1"; the --sat token is the
+    # dispName suffix, Level-1C, or a search for :Level-1 matches nothing.
+    assert product_token("Sentinel-2A_MSI_Level-1C", "Sentinel-2A", "MSI") == "Level-1C"
+    assert product_token("Sentinel-2A_MSI_Level-2A", "Sentinel-2A", "MSI") == "Level-2A"
+    assert sat_value("Sentinel-2A", "MSI", "Level-1C") == "Sentinel-2A:MSI:Level-1C"
+
+
+def test_landsat8_l1_product_token_keeps_plus_in_sensor():
+    assert product_token("LandSat-8_OLI+TIRS_L1", "LandSat-8", "OLI+TIRS") == "L1"
+    assert sat_value("LandSat-8", "OLI+TIRS", "L1") == "LandSat-8:OLI+TIRS:L1"

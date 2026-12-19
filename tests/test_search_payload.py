@@ -55,6 +55,17 @@ MANIFEST = {
             {"dispName": "EOS-06_OCM(GAC)_L2C-NDVI", "startDate": "01/01/2020"},
         ],
     },
+    "Sentinel-2A": {
+        "MSI": [
+            {"dispName": "Sentinel-2A_MSI_Level-1C", "startDate": "01/10/2019"},
+            {"dispName": "Sentinel-2A_MSI_Level-2A", "startDate": "01/10/2019"},
+        ],
+    },
+    "LandSat-8": {
+        "OLI+TIRS": [
+            {"dispName": "LandSat-8_OLI+TIRS_L1", "startDate": "01/01/2017"},
+        ],
+    },
 }
 
 
@@ -167,3 +178,35 @@ def test_payload_joins_multiple_dispnames_with_encoded_comma():
 def test_payload_single_dispname_no_comma():
     payload = create_payload(_cfg([Selection(satellite="CartoSat-3")]), MANIFEST)
     assert payload["selSats"] == "CartoSat-3_PAN"
+
+
+def test_payload_percent_encodes_plus_in_landsat_dispname():
+    # A raw "+" is decoded as a space server-side and matches 0 scenes.
+    payload = create_payload(
+        _cfg([Selection(satellite="LandSat-8", sensor="OLI+TIRS")]), MANIFEST
+    )
+    assert payload["selSats"] == "LandSat-8_OLI%2BTIRS_L1"
+    assert "+" not in payload["selSats"]
+
+
+def test_sentinel2_product_narrows_to_l1c_not_l2a():
+    disp = resolve_selections(
+        [Selection(satellite="Sentinel-2A", sensor="MSI", product="Level-1C")],
+        MANIFEST,
+        datetime(2026, 1, 1),
+        datetime(2026, 1, 31),
+    )
+    assert disp == ["Sentinel-2A_MSI_Level-1C"]
+
+
+def test_sentinel2_sensor_only_includes_l1c_and_l2a():
+    disp = resolve_selections(
+        [Selection(satellite="Sentinel-2A", sensor="MSI")],
+        MANIFEST,
+        datetime(2026, 1, 1),
+        datetime(2026, 1, 31),
+    )
+    assert disp == [
+        "Sentinel-2A_MSI_Level-1C",
+        "Sentinel-2A_MSI_Level-2A",
+    ]

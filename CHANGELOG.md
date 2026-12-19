@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **Docs: what Bhoonidhi actually hosts.** Sentinel-1/2 and Landsat-8/9 on this portal are NRSC's *regional* copies (India and some neighbours — live ProductSearch on 19 Dec 2026 IST returned S2/L8 over Pirana and Mundra, L8 but not S2 over Karachi/Colombo/Yangon, and **zero** scenes at Hassi Messaoud / Korpezhe / Permian, including the Varon 2021 paper date windows), not Copernicus Data Space or USGS EarthExplorer. Sentinel-2 is stored as ESA **Level-1C and Level-2A** (search `--sat Sentinel-2A:MSI` returns both; use `:Level-1C` for TOA). Landsat is L1 only. Raster download 401s without a Bhoonidhi JWT; search does not need login. See [What Bhoonidhi hosts](docs/data-on-bhoonidhi.md).
+- **Download path remap for Sentinel-2C**, matching the live `SEN2C`/`MSI` short codes so `/data/SEN2C/MSI/...` stays explicit next to `SEN2A`/`SEN2B`. Tests lock the S2A/S2C/L8 URL shapes against ProductSearch `DIRPATH` values from that check.
+
 ### Fixed
 
 - **`bhd auth login` no longer treats Bhoonidhi's email OTP as a failed login.** Accounts that receive "Login OTP has been mailed to your registered email id..." never get a JWT on the first request — the portal then expects `VERIFY_OTP`. The CLI now waits for the 6-digit code (or `--otp` / SDK `otp=` / `otp_prompt=`) instead of exiting with `Login failed. Reason: Login OTP has been mailed...`.

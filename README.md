@@ -162,6 +162,8 @@ Every scene is searchable and shows up in results. Scenes marked `OpenData_Direc
 
 The satellite/sensor list itself isn't hardcoded anywhere in this tool — `bhd archive list` fetches it live from the portal every time, so it's always current. Run it to see exactly what's searchable today rather than relying on a list here that would just go stale.
 
+**Sentinel and Landsat on Bhoonidhi are NRSC regional copies, not Copernicus or USGS.** Live searches hit India and some neighbours (Landsat-8 wider than Sentinel-2); Hassi Messaoud, Korpezhe, and the Permian return nothing, including in the 2019–2020 windows those papers used. This CLI can search and DirectDownload the scenes that *are* ingested, after `bhd auth login`. It does not call Copernicus Data Space or EarthExplorer. See [What Bhoonidhi hosts](https://geovicco-dev.github.io/bhoonidhi-downloader/data-on-bhoonidhi/).
+
 A couple of Bhoonidhi-specific quirks worth knowing about going in:
 
 - **No resumable downloads.** The portal doesn't honor HTTP Range requests, so an interrupted download restarts from byte 0 rather than picking up where it left off. `query download` reports this explicitly (`↺ restarted from scratch`) when it happens.
@@ -172,6 +174,7 @@ A couple of Bhoonidhi-specific quirks worth knowing about going in:
 - Search is bounding-box or point + radius (up to 100km) — no shapefile-based search from CLI  - easy enough using SDK with geopandas or shapely to work around that.
 - `query download` fetches only `OpenData_DirectDownload` scenes; priced, on-order, and archived scenes aren't fetched directly. Every access type — including direct-download scenes — can also be staged with `bhd cart add`.
 - Cart support stages scenes only. Placing the order — and any payment for priced data — is finished in the Browse &amp; Order portal; there's no order-placement step in the CLI.
+- Sentinel-2 / Landsat coverage is **regional** (NRSC copies for India and surroundings), not the global Copernicus/USGS archives. Extra-regional sites return zero scenes. Raster zips 401 without a logged-in session.
 
 ## Data usage and attribution
 

@@ -59,6 +59,14 @@ $ bhd query create 2025-12-01 2025-12-30 --sat "EOS-06:OCM(GAC):L2C-Chlorophyll"
 
 Quote a `--sat` value containing parentheses, like `OCM(GAC)` above, so the shell passes it through intact. An unknown satellite, sensor, or product is skipped with a warning rather than failing the whole search — run `bhd archive list --sat X` first to see what's valid under a satellite.
 
+Sentinel-2 MSI lists two products. `--sat Sentinel-2A:MSI` returns both Level-1C (TOA) and Level-2A (surface reflectance). Narrow to L1C when you want the TOA product:
+
+```console
+$ bhd query create 2026-06-01 2026-12-01 --sat Sentinel-2A:MSI:Level-1C --lat 23.022 --lon 72.602 --radius 25 --no-save
+```
+
+Landsat-8/9 on Bhoonidhi are L1 only (`LandSat-8:OLI+TIRS:L1`). These are NRSC regional copies — see [What Bhoonidhi hosts](data-on-bhoonidhi.md).
+
 ### 3c. Search without saving
 
 Every search is saved by default under a slug. When you just want the scene list — a one-off check, or a scripted/multi-worker run where saved query files would pile up on disk and diverge per worker — add `--no-save`:
