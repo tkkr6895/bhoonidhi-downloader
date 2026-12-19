@@ -111,7 +111,7 @@ Every scene is searchable and shows up in results. Scenes marked `OpenData_Direc
 
 The satellite/sensor list itself isn't hardcoded anywhere in this tool — `bhd archive list` fetches it live from the portal every time, so it's always current. Run it to see exactly what's searchable today rather than relying on a list here that would just go stale.
 
-Sentinel-1/2 and Landsat-8/9 rows in that list are **NRSC-ingested copies** (mainly India and surroundings), not a pass-through to Copernicus Data Space or USGS EarthExplorer. HySIS is not in the live catalogue. CartoSat-3 is priced. See [What Bhoonidhi hosts](data-on-bhoonidhi.md).
+Sentinel-1/2 and Landsat-8/9 rows in that list are **NRSC regional copies** (India and some neighbours; not Hassi Messaoud / Korpezhe / the Permian), not Copernicus Data Space or USGS EarthExplorer. HySIS is not in the live catalogue. CartoSat-3 is priced. See [What Bhoonidhi hosts](data-on-bhoonidhi.md).
 
 A couple of Bhoonidhi-specific quirks worth knowing about going in:
 

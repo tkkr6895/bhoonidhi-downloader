@@ -106,8 +106,7 @@ def _sat_spec(scene: dict, imaging_mode: str, subscene_id: str) -> tuple[str, st
 
     if tabletype == "TMETA":
         spec = (
-            f"{satellite}_{sensor}_{imaging_mode}_"
-            f"{prodtype.replace('CartoDEM-', '')}"
+            f"{satellite}_{sensor}_{imaging_mode}_{prodtype.replace('CartoDEM-', '')}"
         )
         scheme = "Satellite_Sensor_ImagingMode_Resolution"
     elif tabletype == "PMETA" and prodtype != "Others":
@@ -220,9 +219,8 @@ def _scene_spec(scene: dict, imaging_mode: str, subscene_id: str) -> tuple[str, 
     elif satellite.startswith(("RS2", "P6")) and "day" in prodtype:
         spec = f"{_part(scene_id, 5)}day_{path}"
         scheme = "BinningPeriod_TileID"
-    elif (
-        satellite.startswith(("RS2", "R2A", "L8", "L9", "P4", "P5", "P6"))
-        or (satellite.startswith("E06") and sensor.startswith(("OCM", "SST")))
+    elif satellite.startswith(("RS2", "R2A", "L8", "L9", "P4", "P5", "P6")) or (
+        satellite.startswith("E06") and sensor.startswith(("OCM", "SST"))
     ):
         spec = f"{orbit}_{path}_{row}"
         scheme = "GroundOrbit_Path_Row"

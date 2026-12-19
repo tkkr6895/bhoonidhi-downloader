@@ -174,3 +174,18 @@ query = client.query.create(
 
 See the [Python SDK guide](sdk.md) for the full walkthrough and the
 [API Reference](api/index.md) for every method and return type.
+
+### 5. Methane residual map on bands you already have
+
+After `query download` of a Sentinel-2 L1C pair, export B12 (and B11 for MBMP)
+to `.npy` or GeoTIFF. This does not call Copernicus — it uses the NRSC copy:
+
+```console
+$ pip install 'bhoonidhi-downloader[ghg]'
+$ bhd ghg map --method mbmp --obs b12.npy --weak b11.npy --ref-obs b12_ref.npy --ref-weak b11_ref.npy --out ./ghg-out --pixel-m 20 --wind 3
+```
+
+`--wind` is U10 in m s⁻¹ (GEOS-FP in the paper). Without it you still get the
+ΔΩ PNG and IME. ResourceSat LISS-3 Band 5 is `--method sbmp --instrument liss3_sbmp`
+(unvalidated). Blue-band NOx is `--method nox-sbmp` and writes a fractional ΔR
+map, not an NO₂ column.

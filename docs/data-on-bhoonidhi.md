@@ -12,25 +12,40 @@ a promise.
 
 ## Sentinel and Landsat *are* on Bhoonidhi — as NRSC copies
 
-Bhoonidhi ingests selected Sentinel-1/2 and Landsat-8/9 products (primarily
-India and surroundings) and serves them from `bhoonidhi.nrsc.gov.in`, marked
-`OpenData_DirectDownload`. This CLI can search them and, once you are logged
-in, `query download` them. Live checks over Ahmedabad, Delhi, Mundra, and
-Singrauli (June–December 2026) returned staged (`CURR_SCENE_NO=Y`) scenes for
-`Sentinel-2A:MSI`, `Sentinel-2C:MSI`, and `LandSat-8:OLI+TIRS`, with download
-URLs of the form:
+Bhoonidhi is NRSC's **regional** distributor of Sentinel-1/2 and Landsat-8/9
+in India — not a mirror of Copernicus Data Space or USGS EarthExplorer
+([Bhoonidhi home](https://bhoonidhi.nrsc.gov.in/bhoonidhi/home.html):
+"Regional distribution of Sentinel, LandSat (8 & 9) data in India"; user
+manual: daily ingest covering India and surroundings; Landsat is acquired at
+NRSC for the Indian region under the ISRO–USGS MOU).
+
+This CLI can search those copies without login and DirectDownload them after
+`bhd auth login`. Live `ProductSearch` on 19 December 2026 (June–December 2026
+window, 25 km radius) mapped the footprint:
+
+| Place | S2A MSI | L8 OLI+TIRS |
+| --- | ---: | ---: |
+| Pirana, Mundra (India) | 35 / 38 | 22 / 46 |
+| Dhaka, Kathmandu, Kabul | 35–36 | 23–33 |
+| Karachi, Colombo, Yangon | **0** | 33–46 |
+| Dubai, Paris, Beijing | 0 | 0 |
+| Hassi Messaoud (DZ), Korpezhe (TM), Permian (US) — Varon 2021 | **0** | **0** |
+| Bełchatów (PL), Matimba (ZA) — Varon 2024-class plants | **0** | **0** |
+
+Sentinel-2 on Bhoonidhi is tighter than Landsat-8 (Pakistan / Sri Lanka /
+Myanmar returned L8 but not S2 in this window). Neither mission is global
+here. You **cannot** replay the published Hassi Messaoud or Korpezhe time
+series from this portal. You **can** run the same Varon 2021 MBMP / 2024
+blue-band SBMP methods on Indian (and some neighbouring) L1C/L1 scenes this
+CLI fetches, then `bhd ghg map` on the bands.
+
+Download URLs look like:
 
 ```text
 https://bhoonidhi.nrsc.gov.in/bhoonidhi/data/SEN2A/MSI/<year>/<mon>/<file>.zip
 https://bhoonidhi.nrsc.gov.in/bhoonidhi/data/SEN2C/MSI/<year>/<mon>/<file>.zip
 https://bhoonidhi.nrsc.gov.in/bhoonidhi/data/L8/O/<year>/<mon>/<file>.zip
 ```
-
-That is **not** the Copernicus or USGS global archive. Coverage, latency, and
-product mix follow NRSC's ingest, not ESA/USGS. If you already have a
-Copernicus or EarthExplorer pipeline, keep it for global work; use this tool
-when you want the same missions from Bhoonidhi's India-centric store, in the
-same session as ResourceSat / EOS.
 
 ## ISRO products that are actually fetchable for gas experiments
 
@@ -48,16 +63,34 @@ portal as DirectDownload (or do not).
 | Hyperspectral CH₄ / CO₂ (2.3 µm matched filter) | HySIS | — | **Not in the live catalogue.** `--sat HySIS` is skipped as an unknown satellite | PRISMA-class 30 m / ~10 nm, 400–2500 nm. Ask NRSC/SAC; this tool cannot request it. |
 
 ResourceSat-2A LISS-3 L2 and BOA pairs were both `Ready` on the same dates (for
-example Pirana 28 Aug / 12 Jun / 30 Jul 2026). EOS-06 OCM LAC L1C was `Ready`
+example Pirana 28 Aug and 12 Jun 2026). EOS-06 OCM LAC L1C was `Ready`
 at all five sites. CartoSat-3 MX was present over Pirana and Vindhyachal and
 classified `priced`.
+
+## Running Varon methods on what you downloaded
+
+`bhd ghg map` (optional extra: `pip install 'bhoonidhi-downloader[ghg]'`)
+implements the published SBMP / MBSP / MBMP *fractional reflectance* steps
+and the linearized doubling Jacobian from Varon et al. 2021 AMT 14:2771,
+plus the IME rate `Q = IME × U_eff / L` from Varon et al. 2018 AMT 11:5673
+as used in that 2021 paper. It is not the authors' 100-layer RT model.
+
+| Product you can actually fetch | Detection | Visualisation | Quantification |
+| --- | --- | --- | --- |
+| Sentinel-2 L1C (India + some neighbours) | SBMP / MBSP / MBMP on B11+B12 | `bhd ghg map` PNG of ΔΩ | IME + U10 → t h⁻¹. Validated in the paper on arid scenes at ~3 t h⁻¹, **not** on Indian urban landfills. |
+| Landsat-8 L1 (wider neighbourhood than S2) | Same family on OLI B6/B7 (CH₄) or B1/B2 (NOx SBMP residual) | PNG | CH₄ as above (L8 Jacobian is a first-order S2A stand-in). NOx map is fractional ΔR only — 2024 NO₂→NOx conversion is not baked in. |
+| ResourceSat-2A LISS-3 L2 | Experimental SBMP on Band 5 (`--instrument liss3_sbmp`) | PNG | Unvalidated. No 2.2 µm band, so MBMP is impossible. |
+| EOS-06 OCM L1C 443 nm | Experimental blue SBMP (`--method nox-sbmp`) | PNG of ΔR | Not an NO₂ column. 360 m pixels. |
+| CartoSat-3 MX blue | Priced — not DirectDownload | — | — |
+| HySIS | Not in the catalogue | — | — |
 
 ## What this tool will not do for you
 
 - It will not log into Copernicus, USGS, or MOSDAC.
-- It will not retrieve methane or NO₂ columns. It fetches the zip the portal
-  already hosts. Plume methods (Varon et al. 2021 AMT; Varon et al. 2024 PNAS)
-  stay in your analysis stack.
+- It will not fetch Hassi Messaoud, Korpezhe, or other extra-regional Varon
+  scenes — they are not on this archive.
 - It will not bypass payment for CartoSat-3. Priced rows go to the cart.
 - Unauthenticated download URLs 401. Run `bhd auth login` before
   `query download`.
+- `ghg map` does not open the zip for you: export B11/B12 (or LISS-3 B5,
+  or a blue band) to `.npy` or GeoTIFF first.

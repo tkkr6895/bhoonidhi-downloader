@@ -18,6 +18,12 @@ requires-python = ">= 3.10"
 
 urls = { "Repository" = "https://github.com/geovicco-dev/bhoonidhi-downloader" }
 
+[project.optional-dependencies]
+ghg = [
+    "numpy>=1.24",
+    "matplotlib>=3.8",
+]
+
 [project.scripts]
 "bhoonidhi-downloader" = "bhoonidhi_downloader.cli:app"
 "bhd" = "bhoonidhi_downloader.cli:app"
@@ -30,6 +36,8 @@ build-backend = "hatchling.build"
 dev = [
     "ruff>=0.14.0",
     "pytest>=8.3.0",
+    "numpy>=1.24",
+    "matplotlib>=3.8",
     "ipykernel>=6.29.5",
     "pyyaml>=6.0.1",
     "cairosvg>=2.7.1",

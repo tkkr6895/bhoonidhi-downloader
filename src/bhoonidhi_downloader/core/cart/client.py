@@ -146,9 +146,7 @@ class CartClient:
         )
         return payload.get("Results", [])
 
-    def saved_srts(
-        self, kind: CartKind, start: datetime, end: datetime
-    ) -> list[str]:
+    def saved_srts(self, kind: CartKind, start: datetime, end: datetime) -> list[str]:
         """List the search ids that have items in the priced or on-order cart.
 
         The priced and on-order carts are addressed by search id, not date,

@@ -162,7 +162,7 @@ Every scene is searchable and shows up in results. Scenes marked `OpenData_Direc
 
 The satellite/sensor list itself isn't hardcoded anywhere in this tool — `bhd archive list` fetches it live from the portal every time, so it's always current. Run it to see exactly what's searchable today rather than relying on a list here that would just go stale.
 
-**Sentinel and Landsat on Bhoonidhi are NRSC copies, not Copernicus or USGS.** The portal ingests selected Sentinel-1/2 and Landsat-8/9 products (mainly India and surroundings) and this CLI can search and DirectDownload them after `bhd auth login`. It does not call Copernicus Data Space or EarthExplorer. HySIS is not in the live catalogue. CartoSat-3 is priced (`query download` skips it; `cart add` stages it). See [What Bhoonidhi hosts](https://geovicco-dev.github.io/bhoonidhi-downloader/data-on-bhoonidhi/) for the ISRO products that are actually fetchable, including which ResourceSat LISS-3 product to pick if you are doing atmospheric work.
+**Sentinel and Landsat on Bhoonidhi are NRSC regional copies, not Copernicus or USGS.** Live searches hit India and some neighbours (Landsat-8 wider than Sentinel-2); Hassi Messaoud, Korpezhe, and the Permian return nothing. This CLI can search and DirectDownload the scenes that *are* ingested, after `bhd auth login`. It does not call Copernicus Data Space or EarthExplorer. HySIS is not in the live catalogue. CartoSat-3 is priced (`query download` skips it; `cart add` stages it). See [What Bhoonidhi hosts](https://geovicco-dev.github.io/bhoonidhi-downloader/data-on-bhoonidhi/).
 
 A couple of Bhoonidhi-specific quirks worth knowing about going in:
 
@@ -197,7 +197,17 @@ Before committing, run the same checks CI runs:
 ```shell
 uv run ruff check src/
 uv run ruff format --check src/
+uv run pytest
 ```
+
+Optional methane/NOx residual maps on bands you already downloaded (Varon et al. 2021/2024; numpy + matplotlib):
+
+```shell
+pip install 'bhoonidhi-downloader[ghg]'
+bhd ghg map --method sbmp --obs b12.npy --ref b12_ref.npy --out ./ghg-out --wind 3
+```
+
+NRSC Sentinel-2 and Landsat copies are a **regional** archive (India and some neighbours), not the global Copernicus/USGS holdings. The original Varon 2021 sites (Hassi Messaoud, Korpezhe) and 2024 plants outside that footprint are not on Bhoonidhi; the same methods can be run on Indian L1C/L1 scenes this CLI can fetch. See [What Bhoonidhi hosts](https://geovicco-dev.github.io/bhoonidhi-downloader/data-on-bhoonidhi/).
 
 ## Changelog
 

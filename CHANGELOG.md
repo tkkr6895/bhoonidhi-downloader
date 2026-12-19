@@ -6,10 +6,13 @@ All notable changes to this project are documented here.
 
 ### Added
 
-- **Docs: what Bhoonidhi actually hosts.** Sentinel-1/2 and Landsat-8/9 on this portal are NRSC-ingested copies (India-centric DirectDownload after login), not Copernicus Data Space or USGS EarthExplorer. The page also records live December 2026 checks of ResourceSat-2A LISS-3 `L2` vs `BOA-Archives`, EOS-06 OCM LAC `L1C`, priced CartoSat-3 MX, and the absence of HySIS from `GETAVCONFIG`, plus why L2 (not BOA) is the TOA-family product if you are doing atmospheric work. Examples gain copy-paste `--sat ResourceSat-2A:LISS3:L2` and `"EOS-06:OCM(LAC):L1C"` searches.
+- **`bhd ghg map` (optional extra `bhoonidhi-downloader[ghg]`) runs Varon 2021 SBMP/MBSP/MBMP and a 2024-style blue SBMP on arrays you already have**, writes a PNG enhancement map plus IME/source-rate JSON when `--wind` is set. Linearized doubling Jacobians are the values published in Varon et al. 2021 AMT (not the 100-layer RT model). ResourceSat LISS-3 Band 5 is exposed as an unvalidated B11 analog (`--instrument liss3_sbmp`).
+- **Docs: what Bhoonidhi actually hosts.** Sentinel-1/2 and Landsat-8/9 on this portal are NRSC's *regional* copies (India and some neighbours — live ProductSearch on 19 Dec 2026 returned S2/L8 over Pirana and Mundra, L8 but not S2 over Karachi/Colombo/Yangon, and **zero** scenes at the Varon 2021 Hassi Messaoud / Korpezhe / Permian sites), not Copernicus Data Space or USGS EarthExplorer. The page also records live December 2026 checks of ResourceSat-2A LISS-3 `L2` vs `BOA-Archives`, EOS-06 OCM LAC `L1C`, priced CartoSat-3 MX, and the absence of HySIS from `GETAVCONFIG`, plus why L2 (not BOA) is the TOA-family product if you are doing atmospheric work. Examples gain copy-paste `--sat ResourceSat-2A:LISS3:L2` and `"EOS-06:OCM(LAC):L1C"` searches.
 - **Download path remap for Sentinel-2C / Sentinel-1C / Sentinel-1D**, matching the `SEN2A`/`SEN1A` entries so those short codes stay explicit. Live ProductSearch scenes already used `SEN2C`/`MSI` and resolved to `/data/SEN2C/MSI/...`.
 
 ### Fixed
+
+- **GitHub Actions CI** now runs the checks the README lists (`ruff check src/`, `ruff format --check src/`) plus `pytest`, including the optional GHG extra so `bhd ghg` tests execute.
 
 - **`bhd auth login` no longer treats Bhoonidhi's email OTP as a failed login.** Accounts that receive "Login OTP has been mailed to your registered email id..." never get a JWT on the first request — the portal then expects `VERIFY_OTP`. The CLI now waits for the 6-digit code (or `--otp` / SDK `otp=` / `otp_prompt=`) instead of exiting with `Login failed. Reason: Login OTP has been mailed...`.
 
