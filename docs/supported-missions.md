@@ -14,6 +14,8 @@ international ones (Sentinel, Landsat, NOAA, MODIS).
 The **Access** column shows how a mission's data is obtained: *DirectDownload*
 (openly available, fetched with `bhd query download`), *OnOrder* (openly
 available but requested through the portal first), or *Priced* (paid data).
+Sentinel and Landsat here are NRSC copies of those missions, not Copernicus or
+USGS API access — see [What Bhoonidhi hosts](data-on-bhoonidhi.md).
 
 | # | Satellite | Sensors | Res (m) | Availability | Access |
 | --- | --- | --- | --- | --- | --- |

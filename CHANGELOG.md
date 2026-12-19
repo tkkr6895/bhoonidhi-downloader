@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **Docs: what Bhoonidhi actually hosts.** Sentinel-1/2 and Landsat-8/9 on this portal are NRSC-ingested copies (India-centric DirectDownload after login), not Copernicus Data Space or USGS EarthExplorer. The page also records live December 2026 checks of ResourceSat-2A LISS-3 `L2` vs `BOA-Archives`, EOS-06 OCM LAC `L1C`, priced CartoSat-3 MX, and the absence of HySIS from `GETAVCONFIG`, plus why L2 (not BOA) is the TOA-family product if you are doing atmospheric work. Examples gain copy-paste `--sat ResourceSat-2A:LISS3:L2` and `"EOS-06:OCM(LAC):L1C"` searches.
+- **Download path remap for Sentinel-2C / Sentinel-1C / Sentinel-1D**, matching the `SEN2A`/`SEN1A` entries so those short codes stay explicit. Live ProductSearch scenes already used `SEN2C`/`MSI` and resolved to `/data/SEN2C/MSI/...`.
+
 ### Fixed
 
 - **`bhd auth login` no longer treats Bhoonidhi's email OTP as a failed login.** Accounts that receive "Login OTP has been mailed to your registered email id..." never get a JWT on the first request — the portal then expects `VERIFY_OTP`. The CLI now waits for the 6-digit code (or `--otp` / SDK `otp=` / `otp_prompt=`) instead of exiting with `Login failed. Reason: Login OTP has been mailed...`.

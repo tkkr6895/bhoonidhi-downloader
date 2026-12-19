@@ -162,6 +162,8 @@ Every scene is searchable and shows up in results. Scenes marked `OpenData_Direc
 
 The satellite/sensor list itself isn't hardcoded anywhere in this tool — `bhd archive list` fetches it live from the portal every time, so it's always current. Run it to see exactly what's searchable today rather than relying on a list here that would just go stale.
 
+**Sentinel and Landsat on Bhoonidhi are NRSC copies, not Copernicus or USGS.** The portal ingests selected Sentinel-1/2 and Landsat-8/9 products (mainly India and surroundings) and this CLI can search and DirectDownload them after `bhd auth login`. It does not call Copernicus Data Space or EarthExplorer. HySIS is not in the live catalogue. CartoSat-3 is priced (`query download` skips it; `cart add` stages it). See [What Bhoonidhi hosts](https://geovicco-dev.github.io/bhoonidhi-downloader/data-on-bhoonidhi/) for the ISRO products that are actually fetchable, including which ResourceSat LISS-3 product to pick if you are doing atmospheric work.
+
 A couple of Bhoonidhi-specific quirks worth knowing about going in:
 
 - **No resumable downloads.** The portal doesn't honor HTTP Range requests, so an interrupted download restarts from byte 0 rather than picking up where it left off. `query download` reports this explicitly (`↺ restarted from scratch`) when it happens.

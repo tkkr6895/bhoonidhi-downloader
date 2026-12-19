@@ -54,6 +54,8 @@ bhd query create 2025-12-01 2025-12-30 --sat Sentinel-2A:MSI --lat 25.58 --lon 9
 
 `--sat` is repeatable and accepts `SAT[:SEN[:PROD]]` — combine several missions in one search, or narrow to a single product within a sensor. See the [Examples](examples.md) page for both. Add `--no-save` to run a search without writing a query file or generating a slug — handy for one-off or scripted use.
 
+Sentinel-2 and Landsat searches go to **Bhoonidhi's NRSC archive**, not Copernicus Data Space or USGS EarthExplorer. For what is actually on the portal — including ResourceSat LISS-3 L2 vs BOA, EOS-06 OCM L1C, priced CartoSat-3, and the absence of HySIS — see [What Bhoonidhi hosts](data-on-bhoonidhi.md).
+
 ## Quickstart from Python
 
 The same three steps, from a script — one client, no subprocess:
@@ -85,6 +87,10 @@ See the [Python SDK guide](sdk.md) for the full walkthrough and the [API Referen
 
     The user-facing SDK guide — install, authenticate, search, download, and use the cart from Python.
 
+- :material-satellite-variant: **[What Bhoonidhi hosts](data-on-bhoonidhi.md)**
+
+    NRSC copies of Sentinel/Landsat vs Copernicus and USGS, and which ISRO products are actually DirectDownload.
+
 - :material-code-tags: **[Examples](examples.md)**
 
     Worked walkthroughs of the CLI, including calling it from Python.
@@ -104,6 +110,8 @@ See the [Python SDK guide](sdk.md) for the full walkthrough and the [API Referen
 Every scene is searchable and shows up in results. Scenes marked `OpenData_DirectDownload` can be pulled straight to disk with `query download`. The other access types — priced, on-order, and open-but-archived — can't be fetched directly by the CLI, but all of them, including the direct-download ones, can be staged with `bhd cart add` and finished in the Browse & Order portal. So the cart is a single collection path for every scene regardless of access type; `query download` is just the shortcut for the subset that's immediately fetchable.
 
 The satellite/sensor list itself isn't hardcoded anywhere in this tool — `bhd archive list` fetches it live from the portal every time, so it's always current. Run it to see exactly what's searchable today rather than relying on a list here that would just go stale.
+
+Sentinel-1/2 and Landsat-8/9 rows in that list are **NRSC-ingested copies** (mainly India and surroundings), not a pass-through to Copernicus Data Space or USGS EarthExplorer. HySIS is not in the live catalogue. CartoSat-3 is priced. See [What Bhoonidhi hosts](data-on-bhoonidhi.md).
 
 A couple of Bhoonidhi-specific quirks worth knowing about going in:
 
